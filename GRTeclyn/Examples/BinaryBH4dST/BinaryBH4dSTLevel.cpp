@@ -438,10 +438,15 @@ void BinaryBH4dSTLevel::tag_cells(amrex::TagBoxArray &a_tag_box_array,
 
     ChiTagger chi_tagger(Geom().CellSize(0), a_regrid_threshold);
 
-    spherical_extraction_params_t extraction_params("weyl_extraction");
-    extraction_params.fill_params();
-    ExtractionTagger extraction_tagger(Geom().CellSize(0), Level(),
-                                       extraction_params);
+    spherical_extraction_params_t weyl_params("weyl_extraction");
+    weyl_params.fill_params();
+    ExtractionTagger weyl_extraction_tagger(Geom().CellSize(0), Level(),
+                                            weyl_params);
+
+    spherical_extraction_params_t scalar_params("scalar_extraction");
+    scalar_params.fill_params();
+    ExtractionTagger scalar_extraction_tagger(Geom().CellSize(0), Level(),
+                                              scalar_params);
 
     constexpr auto num_puncture_coords =
         static_cast<std::size_t>(AMREX_SPACEDIM * num_punctures);
@@ -472,7 +477,10 @@ void BinaryBH4dSTLevel::tag_cells(amrex::TagBoxArray &a_tag_box_array,
                        {
                            chi_tagger(ix, iy, iz, tag_arrays[box_no],
                                       state_const_arrays[box_no]);
-                           extraction_tagger(ix, iy, iz, tag_arrays[box_no]);
+                           weyl_extraction_tagger(ix, iy, iz,
+                                                  tag_arrays[box_no]);
+                           scalar_extraction_tagger(ix, iy, iz,
+                                                    tag_arrays[box_no]);
                            if (puncture_tracking_enabled)
                            {
                                puncture_tagger(ix, iy, iz, tag_arrays[box_no]);
