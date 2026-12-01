@@ -57,7 +57,7 @@ class CouplingAndPotential
             m_params.lambda_GB / cutoff_factor *
             exp(-m_params.quadratic_factor * vars.phi * vars.phi *
                 (1. + m_params.quartic_factor * vars.phi * vars.phi)) *
-            (1. + 3. * m_params.quartic_factor * vars.phi * vars.phi -
+            (1. + 6. * m_params.quartic_factor * vars.phi * vars.phi -
              2. * m_params.quadratic_factor * vars.phi * vars.phi *
                  (1. + 2. * m_params.quartic_factor * vars.phi * vars.phi) *
                  (1. + 2. * m_params.quartic_factor * vars.phi * vars.phi));
