@@ -44,48 +44,15 @@ scalar_field.scalar_r0        = 30.0
 # scalar_field.scalar_center = ... # defaults to geometry.center
 
 #################################################
-# TwoPunctures initial data parameters
+# Boosted black hole initial data parameters
 
-two_punctures.verbose = true
+bh1.mass     = 0.5498696454988786
+bh1.offset   = -5.311538183113234 0.0 0.0
+bh1.momentum = 0.0010453356156597151 -0.08511436829147685 0.0
 
-two_punctures.calculate_target_masses = true
-two_punctures.target_mass_plus   = 0.4501303545011215
-two_punctures.target_mass_minus  = 0.5498696454988786
-two_punctures.adm_tol = 1.0e-12
-
-# two_punctures.mass_plus  = 0.4501303545011215
-# two_punctures.mass_minus = 0.5498696454988786
-
-two_punctures.offset_plus  =  6.488461816886767
-two_punctures.offset_minus = -5.311538183113234
-
-two_punctures.momentum_plus  = -0.0010453356156597151 0.08511436829147685 0.0
-                             # -0.000560110173859659 0.0851972057743384 0.0
-two_punctures.momentum_minus = 0.0010453356156597151 -0.08511436829147685 0.0
-                             # 0.000560110173859659 -0.0851972057743384 0.0
-
-two_punctures.spin_plus  = 0.0 0.0 0.0
-two_punctures.spin_minus = 0.0 0.0 0.0
-
-two_punctures.use_spectral_interpolation = true
-two_punctures.initial_lapse = "psi^n"
-two_punctures.initial_lapse_psi_exponent = -2.0
-
-two_punctures.num_points_A   = 64
-two_punctures.num_points_B   = 64
-two_punctures.num_points_phi = 48
-
-# Newton solver stopping tolerance and maximum number of iterations
-# two_punctures.solver_tolerance    = 1.0e-10
-two_punctures.solver_max_iterations = 250
-# Low-level TwoPunctures regularisation parameters
-# two_punctures.epsilon             = 1.0e-6
-# two_punctures.tiny                = 0.0
-# two_punctures.extend_radius       = 0.0
-
-# two_punctures.swap_xz = false
-# two_punctures.do_residuum_debug_output = false
-# two_punctures.do_initial_debug_output  = false
+bh2.mass     = 0.4501303545011215
+bh2.offset   = 6.488461816886767 0.0 0.0
+bh2.momentum = -0.0010453356156597151 0.08511436829147685 0.0
 
 #################################################
 # Grid parameters
