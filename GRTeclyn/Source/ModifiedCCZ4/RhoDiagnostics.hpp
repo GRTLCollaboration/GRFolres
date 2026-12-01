@@ -7,7 +7,7 @@
 #define RHODIAGNOSTICS_HPP_
 
 #include "CCZ4Geometry.hpp"
-#include "FourthOrderDerivatives.hpp"
+#include "Derivatives.hpp"
 #include "Tensor.hpp"
 
 // AMReX includes

@@ -6,8 +6,8 @@
 #include "KerrBH4dSTLevel.hpp"
 
 #include "AlgebraicConstraintsEnforcer.hpp"
+#include "Derivatives.hpp"
 #include "FixedGridsTagger.hpp"
-#include "FourthOrderDerivatives.hpp"
 #include "GammaCalculator.hpp"
 #include "KerrBHInitialData.hpp"
 #include "LineExtraction.hpp"
@@ -15,7 +15,6 @@
 #include "PositiveChiAndLapse.hpp"
 #include "RhoDiagnostics.hpp"
 #include "ScalarFieldInitialData.hpp"
-#include "SixthOrderDerivatives.hpp"
 #include "StateTypes.hpp"
 
 #include <type_traits>

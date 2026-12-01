@@ -9,11 +9,10 @@
 // Evolutionlevel for a Kerr black hole in 4dST.
 #include "CouplingAndPotential.hpp"
 #include "DefaultLevelBld.hpp"
+#include "Derivatives.hpp"
 #include "FourDerivScalarTensor.hpp"
-#include "FourthOrderDerivatives.hpp"
 #include "GRAmrLevel.hpp"
 #include "KerrBH4dSTAmr.hpp"
-#include "SixthOrderDerivatives.hpp"
 
 class KerrBH4dSTLevel : public GRAmrLevel
 {

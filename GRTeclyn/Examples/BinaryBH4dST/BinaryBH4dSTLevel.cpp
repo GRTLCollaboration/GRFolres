@@ -9,13 +9,12 @@
 #include "AlgebraicConstraintsEnforcer.hpp"
 #include "BinaryBHInitialData.hpp" // also pulls in BoostedBHInitialData.hpp
 #include "ChiTagger.hpp"
+#include "Derivatives.hpp"
 #include "ExtractionTagger.hpp"
-#include "FourthOrderDerivatives.hpp"
 #include "GRParmParse.hpp"
 #include "PositiveChiAndLapse.hpp"
 #include "PunctureTagger.hpp"
 #include "PunctureTracker.hpp"
-#include "SixthOrderDerivatives.hpp"
 #include "SphericalExtractionParameters.hpp"
 #include "WeylExtraction.hpp"
 #ifdef USE_TWOPUNCTURES
@@ -472,20 +471,19 @@ void BinaryBH4dSTLevel::tag_cells(amrex::TagBoxArray &a_tag_box_array,
         Geom().CellSize(0), Level(), get_gr_amr_ptr()->maxLevel(),
         puncture_coords, {bh1_mass, bh2_mass});
 
-    amrex::ParallelFor(state_new, amrex::IntVect(0),
-                       [=] AMREX_GPU_DEVICE(int box_no, int ix, int iy, int iz)
-                       {
-                           chi_tagger(ix, iy, iz, tag_arrays[box_no],
-                                      state_const_arrays[box_no]);
-                           weyl_extraction_tagger(ix, iy, iz,
-                                                  tag_arrays[box_no]);
-                           scalar_extraction_tagger(ix, iy, iz,
-                                                    tag_arrays[box_no]);
-                           if (puncture_tracking_enabled)
-                           {
-                               puncture_tagger(ix, iy, iz, tag_arrays[box_no]);
-                           }
-                       });
+    amrex::ParallelFor(
+        state_new, amrex::IntVect(0),
+        [=] AMREX_GPU_DEVICE(int box_no, int ix, int iy, int iz)
+        {
+            chi_tagger(ix, iy, iz, tag_arrays[box_no],
+                       state_const_arrays[box_no]);
+            weyl_extraction_tagger(ix, iy, iz, tag_arrays[box_no]);
+            scalar_extraction_tagger(ix, iy, iz, tag_arrays[box_no]);
+            if (puncture_tracking_enabled)
+            {
+                puncture_tagger(ix, iy, iz, tag_arrays[box_no]);
+            }
+        });
     amrex::Gpu::streamSynchronize();
 }
 

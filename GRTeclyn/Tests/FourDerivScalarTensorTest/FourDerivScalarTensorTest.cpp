@@ -31,8 +31,8 @@
 
 // GRTeclyn headers
 #include "CCZ4RHS.hpp"
+#include "Derivatives.hpp"
 #include "FourDerivScalarTensor.hpp"
-#include "FourthOrderDerivatives.hpp"
 #include "GRParmParse.hpp"
 #include "ModifiedCCZ4RHS.hpp"
 #include "ModifiedPunctureGauge.hpp"
