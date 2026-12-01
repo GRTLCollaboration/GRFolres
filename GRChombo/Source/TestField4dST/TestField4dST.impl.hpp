@@ -350,13 +350,9 @@ void TestField4dST<coupling_and_potential_t>::solve_lhs(
 
     data_t lhs_dtPi = 1. + g2 * (2. * vars.Pi * vars.Pi - Vt);
 
-    // the contribution of moving dtA_ij and dtK terms from lhs to rhs
-    rhs.Pi -= rhs.K / 3. * dfdphi * M;
-
-    FOR(i, j)
-    {
-        rhs.Pi -= -2. * dfdphi * Mij_TF_UU_over_chi[i][j] * rhs.A[i][j];
-    }
+    // Restore the time derivatives omitted from F and F_ij in add_theory_rhs.
+    rhs.Pi -= 4. / 3. * dfdphi * M * rhs.K;
+    FOR(i, j) { rhs.Pi += 8. * dfdphi * Mij_TF_UU_over_chi[i][j] * rhs.A[i][j]; }
 
     // solve the simple linear system
     rhs.Pi /= lhs_dtPi;
